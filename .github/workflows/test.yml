@@ -1,0 +1,28 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: python -m unittest discover -s tests -v
+      - name: Windows install, listener and uninstall
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python install.py --no-key
+          Start-Sleep 5
+          $check = "import sys; sys.path.insert(0,'.'); import platform_windows as w; sys.exit(0 if w.listener_running() else 1)"
+          python -c $check
+          if ($LASTEXITCODE -ne 0) { Get-Content "$env:APPDATA\rephrase\error.log" -ErrorAction SilentlyContinue; exit 1 }
+          python install.py --uninstall
+          python -c $check
+          if ($LASTEXITCODE -eq 0) { exit 1 }
+          exit 0
