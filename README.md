@@ -74,3 +74,7 @@ The highlighted text is sent to Google's Gemini API. Don't use it on anything yo
 ```sh
 python3 -m unittest discover -s tests
 ```
+
+## License
+
+[MIT](LICENSE)
