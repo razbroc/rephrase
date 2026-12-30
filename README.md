@@ -75,6 +75,10 @@ The highlighted text is sent to Google's Gemini API. Don't use it on anything yo
 python3 -m unittest discover -s tests
 ```
 
+## Credits
+
+Thanks to [xZoomie](https://github.com/xZoomie).
+
 ## License
 
 [MIT](LICENSE)
